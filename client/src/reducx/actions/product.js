@@ -4,6 +4,7 @@ import {
   getAllProductsEndpoint,
   getAllShopProducts,
   updateProductEndpoint,
+  deleteProductEndpoint
 } from "../../server";
 
 // create product
@@ -131,7 +132,7 @@ export const deleteProduct = (id) => async (dispatch) => {
     });
 
     const { data } = await axios.delete(
-      `${server}/product/delete-shop-product/${id}`,
+      `${deleteProductEndpoint}/${id}`,
       { withCredentials: true },
     );
 

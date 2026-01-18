@@ -46,6 +46,8 @@ export const updateOrderRefundSuccessEndpoint=dotnetserver+"/api/Orders/order-re
 //product
 export const getAllProductsEndpoint=dotnetserver+"/api/Products/GetAllProduct";
 export const updateProductEndpoint=dotnetserver+"/api/Products";
+export const deleteProductEndpoint=dotnetserver+"/api/Products";
+export const deleteProductsEndpoint=dotnetserver+"/api/Products/bulk-delete";
 
 //events
 export const getAllEventsEndpoint=dotnetserver+"/api/Events";
