@@ -3,6 +3,7 @@ using Ecommerce.API.DTOs.Orders;
 using Ecommerce.API.Entities.Orders;
 using Ecommerce.API.Utils;
 using Microsoft.EntityFrameworkCore;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace Ecommerce.API.Services
@@ -53,7 +54,7 @@ namespace Ecommerce.API.Services
                     },
                     User = new OrderUser
                     {
-                        UserId = dto.User.Id,
+                        UserId = dto.User.Id.ToString(),
                         Name = dto.User.Name,
                         Email = dto.User.Email,
                         Addresses = dto.User.Addresses.Select(a => new OrderUserAddress
@@ -149,15 +150,19 @@ namespace Ecommerce.API.Services
 
         public async Task<IReadOnlyList<Order>> GetOrdersByUserIdAsync(string userId)
         {
-            return await _db.Orders
+            var order = await _db.Orders
                 .Where(o => o.User.UserId == userId)
+                 .Include(o => o.Cart)
                 .OrderByDescending(o => o.CreatedAt)
                 .ToListAsync();
+
+            return order;
         }
         public async Task<IReadOnlyList<Order>> GetOrdersByShopIdAsync(string shopId)
         {
             return await _db.Orders
                 .Where(o => o.Cart.Any(item => item.ShopId == shopId))
+                  .Include(o => o.Cart)
                 .OrderByDescending(o => o.CreatedAt)
                 .ToListAsync();
         }

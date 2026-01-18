@@ -12,7 +12,7 @@ import {
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { useSelector } from "react-redux";
 import axios from "axios";
-import { server } from "../../server";
+import { server,createOrdersEndpoint,processPayment } from "../../server";
 import { toast } from "react-toastify";
 import { RxCross1 } from "react-icons/rx";
 
@@ -85,7 +85,7 @@ const Payment = () => {
     };
 
     await axios
-      .post(`${server}/order/create-order`, order, config)
+      .post(`${createOrdersEndpoint}`, order, config)
       .then((res) => {
         const orderId = res.data.orders[0]._id;
         setOpen(false);
@@ -111,7 +111,7 @@ const Payment = () => {
       };
 
       const { data } = await axios.post(
-        `${server}/payment/process`,
+        `${processPayment}`,
         paymentData,
         config,
        // {withCredentials:true}
@@ -168,9 +168,9 @@ console.log("stripe: client_secret:",stripe, client_secret)
     };
 
     await axios
-    .post(`${server}/order/create-order`, order, config)
+    .post(`${createOrdersEndpoint}`, order, config)
     .then((res) => {
-      const orderId = res.data.orders[0]._id;
+      const orderId = res.data.orders[0].id;
       setOpen(false);
       navigate("/order/success", { state: { orderId } }); // Pass orderId as state
       toast.success("Order successful!");

@@ -62,14 +62,14 @@ import {
 } from "./routes/AdminRoutes";
 import { getAllEvents } from "./reducx/actions/event.js";
 import axios from "axios";
-import { server } from "./server.js";
+import { server ,getStripeApikeyEndpoint} from "./server.js";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 const App = () => {
   const [stripeApikey, setStripeApiKey] = useState("");
 
   async function getStripeApikey() {
-    const { data } = await axios.get(`${server}/payment/stripeapikey`);
+    const { data } = await axios.get(`${getStripeApikeyEndpoint}`);
     setStripeApiKey(data.stripeApikey);
   }
   useEffect(() => {
