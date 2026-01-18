@@ -44,6 +44,7 @@ export const updateOrderRefundEndpoint=dotnetserver+"/api/Orders/order-refund";
 export const updateOrderRefundSuccessEndpoint=dotnetserver+"/api/Orders/order-refund-success/{id}";
 
 //product
+export const createProductsEndpoint=dotnetserver+"/api/Products/create-product";
 export const getAllProductsEndpoint=dotnetserver+"/api/Products/GetAllProduct";
 export const updateProductEndpoint=dotnetserver+"/api/Products";
 export const deleteProductEndpoint=dotnetserver+"/api/Products";
@@ -53,6 +54,7 @@ export const deleteProductsEndpoint=dotnetserver+"/api/Products/bulk-delete";
 export const getAllEventsEndpoint=dotnetserver+"/api/Events";
 export const getAllEventsByShopEndpoint=dotnetserver+"/api/Events/shop";
 export const createEventsByShopEndpoint=dotnetserver+"/api/Events";
+export const deleteEventsByShopEndpoint=dotnetserver+"/api/Events";
 
 //payment
 export const getStripeApikeyEndpoint=dotnetserver+"/api/Payments/stripeapikey";
@@ -63,6 +65,12 @@ export const createNewConversationEnspoint=dotnetserver+"/api/Conversation/creat
 export const getAllConversationCellerEnspoint=dotnetserver+"/api/Conversation/get-all-conversation-seller";
 export const getAllConversationUserEnspoint=dotnetserver+"/api/Conversation/get-all-conversation-user";
 export const updateLastConversationEnspoint=dotnetserver+"/api/Conversation/update-last-message";
+//category
+export const createCategoryEndpoint=dotnetserver+"/api/category/CreateCategory";
+export const getCategoryEndpoint=dotnetserver+"/api/category/get-categories";
+export const deleteCategoryEndpoint=dotnetserver+"/api/category/delete-category";
+
+
 
 //Messages
 export const createNewMessage = dotnetserver+"/api/Messages/create-new-message";

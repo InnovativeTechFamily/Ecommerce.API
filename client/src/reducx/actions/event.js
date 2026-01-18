@@ -1,26 +1,31 @@
 import axios from "axios";
-import { server,getAllEventsEndpoint,getAllEventsByShopEndpoint,createEventsByShopEndpoint } from "../../server";
+import { server,getAllEventsEndpoint,getAllEventsByShopEndpoint,createEventsByShopEndpoint,deleteEventsByShopEndpoint } from "../../server";
 
-
-// create event
-export const createevent = (data) => async (dispatch) => {
+export const createevent = (eventData) => async (dispatch) => {
   try {
-    dispatch({
-      type: "eventCreateRequest",
-    });
+    dispatch({ type: "eventCreateRequest" });
 
-    const { d } = await axios.post(`${createEventsByShopEndpoint}`,data,{ withCredentials: true });
+    const { data } = await axios.post(
+      createEventsByShopEndpoint,
+      eventData,
+      { withCredentials: true }
+    );
+
     dispatch({
       type: "eventCreateSuccess",
-      payload: d.event,
+      payload: data.event,
     });
   } catch (error) {
     dispatch({
       type: "eventCreateFail",
-      payload: error.response.data.message,
+      payload:
+        error.response?.data?.message ||
+        error.message ||
+        "Something went wrong",
     });
   }
 };
+
 // get All Events of a shop
 export const getAllEventsShop = (id) => async (dispatch) => {
     try {
@@ -50,7 +55,7 @@ export const deleteEvent = (id) => async (dispatch) => {
         type: "deleteeventRequest",
       });
       const { data } = await axios.delete(
-        `${server}/event/delete-shop-event/${id}`,
+        `${deleteEventsByShopEndpoint}/${id}`,
         { withCredentials: true }
       );
   
