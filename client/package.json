@@ -5,6 +5,7 @@
   "dependencies": {
     "@material-ui/core": "^4.12.4",
     "@material-ui/data-grid": "^4.0.0-alpha.37",
+    "@microsoft/signalr": "^10.0.0",
     "@paypal/react-paypal-js": "^8.1.4",
     "@reduxjs/toolkit": "^2.1.0",
     "@stripe/react-stripe-js": "^2.5.1",

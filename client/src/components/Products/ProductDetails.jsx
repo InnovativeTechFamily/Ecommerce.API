@@ -94,7 +94,7 @@ const ProductDetails = ({ data }) => {
     if (isAuthenticated) {
       const groupTitle = data.id + user.id;
       const userId = user.id.toString();
-      const sellerId = data.shopId;
+      const sellerId = data.shopId.toString();
       await axios
         .post(`${createNewConversationEnspoint}`, {
           groupTitle,

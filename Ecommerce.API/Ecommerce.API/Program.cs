@@ -100,7 +100,12 @@ app.UseHttpsRedirection();
 
 // Add CORS
 //app.UseCors("AllowAll");
-app.UseCors("AllowFrontend");
+//app.UseCors("AllowFrontend");
+app.UseCors(x => x
+    .AllowAnyMethod()
+    .AllowAnyHeader()
+    .SetIsOriginAllowed(origin => true)
+    .AllowCredentials());
 
 app.MapHub<ChatHub>("/chatHub");
 // Add Error Handling Middleware

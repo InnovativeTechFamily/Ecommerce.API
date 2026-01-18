@@ -1,98 +1,91 @@
-﻿using Ecommerce.API.Entities.Chats;
+﻿using Ecommerce.API.DTOs;
+using Ecommerce.API.Entities.Chats;
 using Ecommerce.API.Entities.Users;
 using Ecommerce.API.Models;
 using Microsoft.AspNetCore.SignalR;
+using System.Collections.Concurrent;
 
 namespace Ecommerce.API.Hubs
 {
     public class ChatHub : Hub
     {
-        private static List<UserConnection> Users = new();
-        private static Dictionary<string, List<RealtimeMessage>> Messages = new();
+        private static readonly ConcurrentDictionary<string, UserInfo> Users = new();
+        private static readonly ConcurrentDictionary<string, List<ChatMessage>> PendingMessages = new();
 
-        // Add User
+        public override async Task OnConnectedAsync()
+        {
+            Console.WriteLine($"User connected: {Context.ConnectionId}");
+            await base.OnConnectedAsync();
+        }
+
         public async Task AddUser(string userId)
         {
-            if (!Users.Any(u => u.UserId == userId))
+            var userInfo = new UserInfo { UserId = userId, ConnectionId = Context.ConnectionId };
+
+            // Remove existing entry if any
+            Users.TryRemove(userId, out _);
+            Users.TryAdd(userId, userInfo);
+
+            await Clients.All.SendAsync("GetUsers", Users.Values.ToList());
+
+            // Send pending messages to this user
+            if (PendingMessages.TryGetValue(userId, out var msgs))
             {
-                Users.Add(new UserConnection
-                {
-                    UserId = userId,
-                    ConnectionId = Context.ConnectionId
-                });
-            }
-
-            await Clients.All.SendAsync("getUsers", Users);
-        }
-
-        // Send Message
-        public async Task SendMessage(string senderId, string receiverId, string text, List<string> images)
-        {
-            var message = new RealtimeMessage
-            {
-                SenderId = senderId,
-                ReceiverId = receiverId,
-                Text = text,
-                Images = images
-            };
-
-            if (!Messages.ContainsKey(receiverId))
-                Messages[receiverId] = new List<RealtimeMessage>();
-
-            Messages[receiverId].Add(message);
-
-            var user = Users.FirstOrDefault(u => u.UserId == receiverId);
-
-            if (user != null)
-            {
-                await Clients.Client(user.ConnectionId)
-                             .SendAsync("getMessage", message);
+                await Clients.Caller.SendAsync("GetMessage", msgs);
+                PendingMessages.TryRemove(userId, out _);
             }
         }
 
-        // Message Seen
-        public async Task MessageSeen(string senderId, string receiverId, Guid messageId)
+        public async Task SendMessage(ChatMessage message)
         {
-            if (Messages.ContainsKey(senderId))
+            // Assign ID for seen tracking
+            message.Id = Guid.NewGuid().ToString();
+
+            if (Users.TryGetValue(message.ReceiverId, out var receiver))
             {
-                var message = Messages[senderId]
-                    .FirstOrDefault(m => m.Id == messageId && m.ReceiverId == receiverId);
+                // Send directly to receiver's connection
+                await Clients.Client(receiver.ConnectionId).SendAsync("GetMessage", message);
+            }
+            else
+            {
+                // Store pending if receiver offline
+                if (!PendingMessages.ContainsKey(message.ReceiverId))
+                    PendingMessages[message.ReceiverId] = new List<ChatMessage>();
+                PendingMessages[message.ReceiverId].Add(message);
+            }
 
-                if (message != null)
-                {
-                    message.Seen = true;
+            // Notify sender (optional, for delivery status)
+            await Clients.Caller.SendAsync("GetMessage", message);
+        }
 
-                    var sender = Users.FirstOrDefault(u => u.UserId == senderId);
-                    if (sender != null)
-                    {
-                        await Clients.Client(sender.ConnectionId)
-                                     .SendAsync("messageSeen", new
-                                     {
-                                         senderId,
-                                         receiverId,
-                                         messageId
-                                     });
-                    }
-                }
+        public async Task MessageSeen(string senderId, string receiverId, string messageId)
+        {
+            if (Users.TryGetValue(senderId, out var sender))
+            {
+                // Update seen status in pending/sent (simplified - in prod, use DB)
+                // Here we just notify sender
+                await Clients.Client(sender.ConnectionId).SendAsync("MessageSeen", senderId, receiverId, messageId);
             }
         }
 
-        // Update Last Message
-        public async Task UpdateLastMessage(string lastMessage, string lastMessagesId)
+        public async Task UpdateLastMessage(LastMessageSocketDto data)
         {
-            await Clients.All.SendAsync("getLastMessage", new
-            {
-                lastMessage,
-                lastMessagesId
-            });
+            await Clients.All.SendAsync("GetLastMessage", data.LastMessage, data.LastMessageId);
         }
 
-        // Disconnect
-        public override async Task OnDisconnectedAsync(Exception exception)
+        public override async Task OnDisconnectedAsync(Exception? exception)
         {
-            Users.RemoveAll(u => u.ConnectionId == Context.ConnectionId);
-            await Clients.All.SendAsync("getUsers", Users);
+            Console.WriteLine($"User disconnected: {Context.ConnectionId}");
+
+            // Remove user
+            var userToRemove = Users.Values.FirstOrDefault(u => u.ConnectionId == Context.ConnectionId);
+            if (userToRemove != null)
+            {
+                Users.TryRemove(userToRemove.UserId, out _);
+                await Clients.All.SendAsync("GetUsers", Users.Values.ToList());
+            }
+
             await base.OnDisconnectedAsync(exception);
         }
     }
-}
+} 
