@@ -7,7 +7,7 @@ import { RxCross1 } from "react-icons/rx";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "../../styles/styles";
 import Loader from "../Layout/Loader";
-import { server } from "../../server";
+import { server, createCategoryEndpoint,getCategoryEndpoint,deleteCategoryEndpoint } from "../../server";
 import { toast } from "react-toastify";
 
 
@@ -24,35 +24,42 @@ const [open, setOpen] = useState(false);
   useEffect(() => {
     setIsLoading(true);
     axios
-      .get(`${server}/product/get-categories/${seller._id}`, {
+      .get(`${getCategoryEndpoint}`, {
         withCredentials: true,
       })
       .then((res) => {
         setIsLoading(false);
-        setCategorys(res.data.categories);
+        setCategorys(res.data.data);
       })
       .catch((error) => {
         setIsLoading(false);
       });
   }, [dispatch]);
 
-  const handleDelete = async (id) => {
-    axios.delete(`${server}/product/delete-category/${id}`,{withCredentials: true}).then((res) => {
-      toast.success("Category deleted succesfully!")
-    })
-    window.location.reload();
-  };
+  const handleDelete = async (code) => {
+  try {
+    await axios.delete(`${deleteCategoryEndpoint}/${code}`, {
+      withCredentials: true,
+    });
+    toast.success("Category deleted successfully!");
+
+    // Remove deleted row from UI
+    setCategorys((prev) => prev.filter((c) => c.code !== code));
+  } catch (error) {
+    toast.error("Failed to delete category");
+  }
+};
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     await axios
       .post(
-        `${server}/product/create-category`,
+        `${createCategoryEndpoint}`,
         {
           name,
           code,
-          shopId: seller._id,
+          shopId: seller.id,
         },
         { withCredentials: true }
       )
@@ -90,7 +97,7 @@ const [open, setOpen] = useState(false);
       renderCell: (params) => {
         return (
           <>
-            <Button onClick={() => handleDelete(params.id)}>
+            <Button onClick={() => handleDelete(params.row.code)}>
               <AiOutlineDelete size={20} />
             </Button>
           </>
@@ -102,9 +109,9 @@ const [open, setOpen] = useState(false);
   const row = [];
 
   categorys &&
-  categorys.forEach((item) => {
+  categorys.forEach((item, index) => {
       row.push({
-        id: item._id,
+       id: item.id || index + 1,
         name: item.name,
         code: item.code ,
       });

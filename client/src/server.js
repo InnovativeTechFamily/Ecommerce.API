@@ -54,6 +54,12 @@ export const getAllEventsEndpoint=dotnetserver+"/api/Events";
 export const getAllEventsByShopEndpoint=dotnetserver+"/api/Events/shop";
 export const createEventsByShopEndpoint=dotnetserver+"/api/Events";
 
+//category
+export const createCategoryEndpoint=dotnetserver+"/api/category/CreateCategory";
+export const getCategoryEndpoint=dotnetserver+"/api/category/get-categories";
+export const deleteCategoryEndpoint=dotnetserver+"/api/category/delete-category";
+
+
 
 
 
