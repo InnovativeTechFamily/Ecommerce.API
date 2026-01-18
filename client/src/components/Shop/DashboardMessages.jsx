@@ -1,6 +1,6 @@
 import axios from "axios";
 import React, { useEffect,useRef, useState } from "react";
-import { backend_url, server,soketEndPoint } from "../../server";
+import { backend_url, server,soketEndPoint,getUserInfoEndpoint,getAllConversationCellerEnspoint ,getAllMessages,createNewMessage,updateLastConversationEnspoint} from "../../server";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { AiOutlineArrowRight, AiOutlineSend } from "react-icons/ai";
@@ -48,7 +48,7 @@ const DashboardMessages = () => {
     const getConversation = async () => {
       try {
         const resonse = await axios.get(
-          `${server}/conversation/get-all-conversation-seller/${seller?._id}`,
+          `${getAllConversationCellerEnspoint}/${seller?.id}`,
           {
             withCredentials: true,
           }
@@ -64,7 +64,7 @@ const DashboardMessages = () => {
 
   useEffect(() => {
     if (seller) {
-      const sellerId = seller?._id;
+      const sellerId = seller?.id;
       socketId.emit("addUser", sellerId);
       socketId.on("getUsers", (data) => {
         setOnlineUsers(data);
@@ -73,7 +73,7 @@ const DashboardMessages = () => {
   }, [seller]);
 
   const onlineCheck = (chat) => {
-    const chatMembers = chat.members.find((member) => member !== seller?._id);
+    const chatMembers = chat.members.find((member) => member !== seller?.id);
     const online = onlineUsers.find((user) => user.userId === chatMembers);
 
     return online ? true : false;
@@ -84,7 +84,7 @@ const DashboardMessages = () => {
     const getMessage = async () => {
       try {
         const response = await axios.get(
-          `${server}/message/get-all-messages/${currentChat?._id}`
+          `${getAllMessages}/${currentChat?.id}`
         );
         setMessages(response.data.messages);
       } catch (error) {
@@ -99,17 +99,17 @@ const DashboardMessages = () => {
     e.preventDefault();
 
     const message = {
-      sender: seller._id,
+      sender: seller.id,
       text: newMessage,
-      conversationId: currentChat._id,
+      conversationId: currentChat.id,
     };
 
     const receiverId = currentChat.members.find(
-      (member) => member.id !== seller._id
+      (member) => member.id !== seller.id
     );
 
     socketId.emit("sendMessage", {
-      senderId: seller._id,
+      senderId: seller.id,
       receiverId,
       text: newMessage,
     });
@@ -117,7 +117,7 @@ const DashboardMessages = () => {
     try {
       if (newMessage !== "") {
         await axios
-          .post(`${server}/message/create-new-message`, message)
+          .post(`${createNewMessage}`, message)
           .then((res) => {
             setMessages([...messages, res.data.message]);
             updateLastMessage();
@@ -134,13 +134,13 @@ const DashboardMessages = () => {
   const updateLastMessage = async () => {
     socketId.emit("updateLastMessage", {
       lastMessage: newMessage,
-      lastMessageId: seller._id,
+      lastMessageId: seller.id,
     });
 
     await axios
-      .put(`${server}/conversation/update-last-message/${currentChat._id}`, {
+      .put(`${updateLastConversationEnspoint}/${currentChat.id}`, {
         lastMessage: newMessage,
-        lastMessageId: seller._id,
+        lastMessageId: seller.id,
       })
       .then((res) => {
         console.log(res.data.conversation);
@@ -166,22 +166,22 @@ const DashboardMessages = () => {
 
   const imageSendingHandler = async (e) => {
     const receiverId = currentChat.members.find(
-      (member) => member !== seller._id
+      (member) => member !== seller.id
     );
 
     socketId.emit("sendMessage", {
-      senderId: seller._id,
+      senderId: seller.id,
       receiverId,
       images: e,
     });
 
     try {
       await axios
-        .post(`${server}/message/create-new-message`, {
+        .post(`${createNewMessage}`, {
           images: e,
-          sender: seller._id,
+          sender: seller.id,
           text: newMessage,
-          conversationId: currentChat._id,
+          conversationId: currentChat.id,
         })
         .then((res) => {
           setImages();
@@ -195,10 +195,10 @@ const DashboardMessages = () => {
 
   const updateLastMessageForImage = async () => {
     await axios.put(
-      `${server}/conversation/update-last-message/${currentChat._id}`,
+      `${updateLastConversationEnspoint}/${currentChat.id}`,
       {
         lastMessage: "Photo",
-        lastMessageId: seller._id,
+        lastMessageId: seller.id,
       }
     );
   };
@@ -223,7 +223,7 @@ const DashboardMessages = () => {
                 index={index}
                 setOpen={setOpen}
                 setCurrentChat={setCurrentChat}
-                me={seller._id}
+                me={seller.id}
                 setUserData={setUserData}
                 userData={userData}
                 online={onlineCheck(item)}
@@ -241,7 +241,7 @@ const DashboardMessages = () => {
           setNewMessage={setNewMessage}
           sendMessageHandler={sendMessageHandler}
           messages={messages}
-          sellerId={seller._id}
+          sellerId={seller.id}
           userData={userData}
           activeStatus={activeStatus}
           scrollRef={scrollRef}
@@ -278,7 +278,7 @@ const MessageList = ({
 
     const getUser = async () => {
       try {
-        const res = await axios.get(`${server}/user/user-info/${userId}`);
+        const res = await axios.get(`${getUserInfoEndpoint}/${userId}`);
         setUser(res.data.user);
       } catch (error) {
         console.log(error);
@@ -294,7 +294,7 @@ const MessageList = ({
       }  cursor-pointer`}
       onClick={(e) =>
         setActive(index) ||
-        handleClick(data._id) ||
+        handleClick(data.id) ||
         setCurrentChat(data) ||
         setUserData(user) ||
         setActiveStatus(online)
@@ -315,7 +315,7 @@ const MessageList = ({
       <div className="pl-3">
         <h1 className="text-[18px]">{user?.name}</h1>
         <p className="text-[16px] text-[#000c]">
-          {!isLoading && data?.lastMessageId !== user?._id
+          {!isLoading && data?.lastMessageId !== user?.id
             ? "You:"
             : user?.name?.split(" ")[0] + ": "}{" "}
           {data?.lastMessage}

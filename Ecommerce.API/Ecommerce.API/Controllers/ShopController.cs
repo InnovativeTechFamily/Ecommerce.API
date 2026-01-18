@@ -269,12 +269,12 @@ namespace Ecommerce.API.Controllers
             }
         }
         [HttpGet("get-shop-info/{id}")]
-        public async Task<IActionResult> GetShopInfo(Guid id)
+        public async Task<IActionResult> GetShopInfo(string id)
         {
             try
             {
                 // Equivalent to Shop.findById(req.params.id)
-                var shop = await _db.Shops.FindAsync(id);
+                var shop = await _db.Shops.FindAsync(Guid.Parse(id));
 
                 if (shop == null)
                 {

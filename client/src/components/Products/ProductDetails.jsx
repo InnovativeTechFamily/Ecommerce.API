@@ -7,7 +7,7 @@ import {
 } from "react-icons/ai";
 import { Link, useNavigate } from "react-router-dom";
 import styles from "../../styles/styles";
-import { backend_url, server } from "../../server";
+import { backend_url, server,createNewConversationEnspoint } from "../../server";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllProductsShop } from "../../reducx/actions/product";
 import {
@@ -93,10 +93,10 @@ const ProductDetails = ({ data }) => {
   const handleMessageSubmit = async () => {
     if (isAuthenticated) {
       const groupTitle = data.id + user.id;
-      const userId = user.id;
+      const userId = user.id.toString();
       const sellerId = data.shopId;
       await axios
-        .post(`${server}/conversation/create-new-conversation`, {
+        .post(`${createNewConversationEnspoint}`, {
           groupTitle,
           userId,
           sellerId,
