@@ -8,7 +8,7 @@ import { getAllProductsShop } from "../../reducx/actions/product";
 import { deleteProduct } from "../../reducx/actions/product";
 import Loader from "../Layout/Loader";
 import { toast } from "react-toastify";
-import { server } from "../../server";
+import { deleteProductsEndpoint } from "../../server";
 import axios from "axios";
 
 const AllProducts = () => {
@@ -49,7 +49,7 @@ const AllProducts = () => {
     try {
       // Send a DELETE request with the selected IDs
       await axios
-        .delete(`${server}/product/delete-shop-products`, {
+        .delete(`${deleteProductsEndpoint}`, {
           data: { productIds: selectedIds }, // Pass selectedIds as productIds in the request body
           withCredentials: true,
         })
