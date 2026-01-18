@@ -23,6 +23,7 @@ export const activation =dotnetserver+"/api/Users/activation";
 export const uploadAvatar =dotnetserver+"/api/Users/upload-avatar";
 export const logout =dotnetserver+"/api/Users/logout";
 export const updateUserInfo =dotnetserver+"/api/Users/update-user-info";
+export const getUserInfoEndpoint =dotnetserver+"/api/Users/user-info";
 //shop
 export const shopCreateEndpoint =dotnetserver+"/api/Shop/create-shop";
 export const shopActivationEndpoint =dotnetserver+"/api/Shop/activation";
@@ -59,6 +60,11 @@ export const deleteEventsByShopEndpoint=dotnetserver+"/api/Events";
 export const getStripeApikeyEndpoint=dotnetserver+"/api/Payments/stripeapikey";
 export const processPayment=dotnetserver+"/api/Payments/process";
 
+//Conversation
+export const createNewConversationEnspoint=dotnetserver+"/api/Conversation/create-new-conversation";
+export const getAllConversationCellerEnspoint=dotnetserver+"/api/Conversation/get-all-conversation-seller";
+export const getAllConversationUserEnspoint=dotnetserver+"/api/Conversation/get-all-conversation-user";
+export const updateLastConversationEnspoint=dotnetserver+"/api/Conversation/update-last-message";
 //category
 export const createCategoryEndpoint=dotnetserver+"/api/category/CreateCategory";
 export const getCategoryEndpoint=dotnetserver+"/api/category/get-categories";
@@ -66,9 +72,9 @@ export const deleteCategoryEndpoint=dotnetserver+"/api/category/delete-category"
 
 
 
-
-
-
+//Messages
+export const createNewMessage = dotnetserver+"/api/Messages/create-new-message";
+export const getAllMessages = dotnetserver+"/api/Messages/get-all-messages";
 
 // const path = require("path");
 // // config
