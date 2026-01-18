@@ -36,19 +36,31 @@ const [open, setOpen] = useState(false);
       });
   }, [dispatch]);
 
-  const handleDelete = async (code) => {
+ const handleDelete = async (code) => {
   try {
-    await axios.delete(`${deleteCategoryEndpoint}/${code}`, {
-      withCredentials: true,
-    });
-    toast.success("Category deleted successfully!");
+    const response = await axios.delete(
+      `${deleteCategoryEndpoint}/${code}`,
+      { withCredentials: true }
+    );
 
-    // Remove deleted row from UI
-    setCategorys((prev) => prev.filter((c) => c.code !== code));
+    if (response.status === 200) {
+      toast.success("Category deleted successfully!");
+
+      // ✅ Update UI only on success
+      setCategorys((prev) => prev.filter((c) => c.code !== code));
+
+      // 🔄 Optional reload
+      // window.location.reload();
+    } else {
+      toast.error("Failed to delete category");
+    }
   } catch (error) {
-    toast.error("Failed to delete category");
+    toast.error(
+      error.response?.data?.message || "Failed to delete category"
+    );
   }
 };
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();

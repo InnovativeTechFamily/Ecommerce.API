@@ -43,6 +43,7 @@ export const updateOrderRefundEndpoint=dotnetserver+"/api/Orders/order-refund";
 export const updateOrderRefundSuccessEndpoint=dotnetserver+"/api/Orders/order-refund-success/{id}";
 
 //product
+export const createProductsEndpoint=dotnetserver+"/api/Products/create-product";
 export const getAllProductsEndpoint=dotnetserver+"/api/Products/GetAllProduct";
 export const updateProductEndpoint=dotnetserver+"/api/Products";
 export const deleteProductEndpoint=dotnetserver+"/api/Products";
@@ -52,6 +53,7 @@ export const deleteProductsEndpoint=dotnetserver+"/api/Products/bulk-delete";
 export const getAllEventsEndpoint=dotnetserver+"/api/Events";
 export const getAllEventsByShopEndpoint=dotnetserver+"/api/Events/shop";
 export const createEventsByShopEndpoint=dotnetserver+"/api/Events";
+export const deleteEventsByShopEndpoint=dotnetserver+"/api/Events";
 
 //payment
 export const getStripeApikeyEndpoint=dotnetserver+"/api/Payments/stripeapikey";

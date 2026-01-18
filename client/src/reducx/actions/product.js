@@ -1,6 +1,7 @@
 import axios from "axios";
 import {
   server,
+  createProductsEndpoint,
   getAllProductsEndpoint,
   getAllShopProducts,
   updateProductEndpoint,
@@ -9,7 +10,7 @@ import {
 
 // create product
 export const createProduct =
-  (
+  ({
     name,
     description,
     category,
@@ -19,7 +20,7 @@ export const createProduct =
     stock,
     shopId,
     images,
-  ) =>
+  }) =>
   async (dispatch) => {
     try {
       dispatch({
@@ -27,7 +28,8 @@ export const createProduct =
       });
 
       const { data } = await axios.post(
-        `${server}/product/create-product`,
+        `${createProductsEndpoint}`,
+        {
         name,
         description,
         category,
@@ -37,6 +39,8 @@ export const createProduct =
         stock,
         shopId,
         images,
+        },
+        { withCredentials: true },
       );
       dispatch({
         type: "productCreateSuccess",
