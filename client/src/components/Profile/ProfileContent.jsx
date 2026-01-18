@@ -236,11 +236,11 @@ const AllOrders = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(getAllOrdersOfUser(user._id));
+    dispatch(getAllOrdersOfUser(user.id));
   }, []);
   // const orders = [
   //   {
-  //     _id: "734253245234dg",
+  //     id: "734253245234dg",
   //     oderItems: [
   //       {
   //         name: "Iphone 12 pro max",
@@ -306,7 +306,7 @@ const AllOrders = () => {
   orders &&
   orders.forEach((item) => {
     row.push({
-      id: item._id,
+      id: item.id,
       itemsQty: item.cart.length,
       total: "US$ " + item.totalPrice,
       status: item.status,
@@ -332,14 +332,14 @@ const AllRefundOrders = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(getAllOrdersOfUser(user._id));
+    dispatch(getAllOrdersOfUser(user.id));
   }, []);
 
   const eligibleOrders =
     orders && orders.filter((item) => item.status === "Processing refund");
   // const orders = [
   //   {
-  //     _id: "734253245234dg",
+  //     id: "734253245234dg",
   //     oderItems: [
   //       {
   //         name: "Iphone 12 pro max",
@@ -405,7 +405,7 @@ const AllRefundOrders = () => {
   eligibleOrders &&
   eligibleOrders.forEach((item) => {
     row.push({
-      id: item._id,
+      id: item.id,
       itemsQty: item.cart.length,
       total: "US$ " + item.totalPrice,
       status: item.status,
@@ -431,11 +431,11 @@ const TrackOrder = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(getAllOrdersOfUser(user._id));
+    dispatch(getAllOrdersOfUser(user.id));
   }, []);
   // const orders = [
   //   {
-  //     _id: "734253245234dg",
+  //     id: "734253245234dg",
   //     oderItems: [
   //       {
   //         name: "Iphone 12 pro max",
@@ -501,7 +501,7 @@ const TrackOrder = () => {
   orders &&
   orders.forEach((item) => {
     row.push({
-      id: item._id,
+      id: item.id,
       itemsQty: item.cart.length,
       total: "US$ " + item.totalPrice,
       status: item.status,
@@ -603,7 +603,7 @@ const Address = () => {
   };
 
   const handleDelete = (item) => {
-    const id = item._id;
+    const id = item.id;
     dispatch(deleteUserAddress(id));
   };
   return (

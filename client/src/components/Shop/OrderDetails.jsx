@@ -4,7 +4,7 @@ import { BsFillBagFill } from "react-icons/bs";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllOrdersOfShop } from "../../reducx/actions/order";
-import { backend_url, server } from "../../server";
+import { backend_url, server,updateOrderStatusEndpoint,updateOrderRefundEndpoint } from "../../server";
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -18,15 +18,15 @@ const OrderDetails = () => {
   const { id } = useParams();
 
   useEffect(() => {
-    dispatch(getAllOrdersOfShop(seller._id));
+    dispatch(getAllOrdersOfShop(seller.id));
   }, [dispatch]);
 
-  const data = orders && orders.find((item) => item._id === id);
+  const data = orders && orders.find((item) => item.id === id);
 
   const orderUpdateHandler = async (e) => {
     await axios
       .put(
-        `${server}/order/update-order-status/${id}`,
+        `${updateOrderStatusEndpoint}/${id}`,
         {
           status,
         },
@@ -44,7 +44,7 @@ const OrderDetails = () => {
   const refundOrderUpdateHandler = async (e) => {
     await axios
     .put(
-      `${server}/order/order-refund-success/${id}`,
+      `${updateOrderRefundEndpoint}/${id}`,
       {
         status,
       },
@@ -52,7 +52,7 @@ const OrderDetails = () => {
     )
     .then((res) => {
       toast.success("Order updated!");
-      dispatch(getAllOrdersOfShop(seller._id));
+      dispatch(getAllOrdersOfShop(seller.id));
     })
     .catch((error) => {
       toast.error(error.response.data.message);
@@ -80,7 +80,7 @@ const OrderDetails = () => {
 
       <div className="w-full flex items-center justify-between pt-6">
         <h5 className="text-[#00000084]">
-          Order ID: <span>#{data?._id?.slice(0, 8)}</span>
+          Order ID: <span>#{data?.id?.slice(0, 8)}</span>
         </h5>
         <h5 className="text-[#00000084]">
           Placed on: <span>{data?.createdAt?.slice(0, 10)}</span>
@@ -93,12 +93,12 @@ const OrderDetails = () => {
       {data &&
         data?.cart.map((item, index) => (
           <div className="w-full flex items-start mb-5">
-            <img
+            {/* <img
             //   src={`${item.images[0]?.url}`}
             src={`${backend_url}${item.images[0]}`}
               alt=""
               className="w-[80x] h-[80px]"
-            />
+            /> */}
             <div className="w-full">
               <h5 className="pl-3 text-[20px]">{item.name}</h5>
               <h5 className="pl-3 text-[20px] text-[#00000091]">

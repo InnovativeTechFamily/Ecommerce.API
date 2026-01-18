@@ -34,13 +34,12 @@ export const updateShopInfoEnpoint =dotnetserver+"/api/Shop/update-seller-info";
 export const shopLogout =dotnetserver+"/api/Shop/logout";
 export const getAllShopProducts =dotnetserver+"/api/Products/get-all-products-shop";
 //Order
-
 export const getAllOrdersEndpoint=dotnetserver+"/api/Orders/get-seller-all-orders";
 export const createOrdersEndpoint=dotnetserver+"/api/Orders/create-order";
 export const getAllOrdersForUserEndpoint=dotnetserver+"/api/Orders/get-all-orders";
 export const getAdminAllOrdersEndpoint=dotnetserver+"/api/Orders/admin-all-orders";
-export const updateOrderStatusEndpoint=dotnetserver+"/api/Orders/update-order-status/{id}";
-export const updateOrderRefundEndpoint=dotnetserver+"/api/Orders/order-refund/{id}";
+export const updateOrderStatusEndpoint=dotnetserver+"/api/Orders/update-order-status";
+export const updateOrderRefundEndpoint=dotnetserver+"/api/Orders/order-refund";
 export const updateOrderRefundSuccessEndpoint=dotnetserver+"/api/Orders/order-refund-success/{id}";
 
 //product
@@ -53,6 +52,10 @@ export const deleteProductsEndpoint=dotnetserver+"/api/Products/bulk-delete";
 export const getAllEventsEndpoint=dotnetserver+"/api/Events";
 export const getAllEventsByShopEndpoint=dotnetserver+"/api/Events/shop";
 export const createEventsByShopEndpoint=dotnetserver+"/api/Events";
+
+//payment
+export const getStripeApikeyEndpoint=dotnetserver+"/api/Payments/stripeapikey";
+export const processPayment=dotnetserver+"/api/Payments/process";
 
 //category
 export const createCategoryEndpoint=dotnetserver+"/api/category/CreateCategory";
