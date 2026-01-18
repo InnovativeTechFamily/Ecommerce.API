@@ -1,6 +1,7 @@
 using Ecommerce.API.Data;
 using Ecommerce.API.DTOs;
 using Ecommerce.API.DTOs.Cloudinary;
+using Ecommerce.API.Hubs;
 using Ecommerce.API.Middleware;
 using Ecommerce.API.Services;
 using Ecommerce.API.Services.Conversations;
@@ -60,6 +61,8 @@ builder.Services.AddCors(options =>
        });
 });
 
+builder.Services.AddSignalR();
+
 // Add Logging
 builder.Services.AddLogging();
 
@@ -94,7 +97,7 @@ app.UseHttpsRedirection();
 //app.UseCors("AllowAll");
 app.UseCors("AllowFrontend");
 
-
+app.MapHub<ChatHub>("/chatHub");
 // Add Error Handling Middleware
 app.UseMiddleware<ErrorHandlingMiddleware>();
 
