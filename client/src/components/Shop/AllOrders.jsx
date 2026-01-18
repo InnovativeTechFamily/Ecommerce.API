@@ -73,7 +73,7 @@ const AllOrders = () => {
   orders &&
     orders.forEach((item) => {
       row.push({
-        id: item._id,
+        id: item.id,
         itemsQty: item.cart.length,
         total: "US$ " + item.totalPrice,
         status: item.status,

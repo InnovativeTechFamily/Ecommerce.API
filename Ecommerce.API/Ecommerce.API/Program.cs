@@ -6,6 +6,7 @@ using Ecommerce.API.Services;
 using Ecommerce.API.Services.Conversations;
 using Ecommerce.API.Services.Messages;
 using Microsoft.EntityFrameworkCore;
+using Stripe;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+
+builder.Services.AddSingleton<IStripeClient>(new StripeClient("pk_test_51Opr8VSDdQzcGOOGtd264JpNcNpvp5M04ab99vmG7BIrsfi26MF4kxY148RkNTObBJTt1dMNFULwYB9JzdnX2Hsc00JMOzOen6"));
+
 
 // Configure Cloudinary
 builder.Services.Configure<CloudinarySettings>(
@@ -31,13 +36,13 @@ builder.Services.AddAuthorization();
 
 // Register Services
 builder.Services.AddScoped<IEmailService, EmailService>();
-builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IProductService, Ecommerce.API.Services.ProductService>();
 builder.Services.AddScoped<ICloudinaryService, CloudinaryService>();
 builder.Services.AddScoped<IMediaService, MediaService>();
 builder.Services.AddScoped<IOrderEmailService, OrderEmailService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
-builder.Services.AddScoped<ICouponService, CouponService>();
+builder.Services.AddScoped<ICouponService, Ecommerce.API.Services.CouponService>();
 
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IConversationService, ConversationService>();
