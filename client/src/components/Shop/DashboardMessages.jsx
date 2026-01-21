@@ -260,7 +260,7 @@ const MessageList = ({ data, index, setOpen, setCurrentChat, me, setUserData, us
   };
 
   useEffect(() => {
-    const userId = data.members.find((user) => user != me);
+    const userId = data.members.find((user) => user != me.toString());
     const getUser = async () => {
       try {
         const res = await axios.get(`${getUserInfoEndpoint}/${userId}`);

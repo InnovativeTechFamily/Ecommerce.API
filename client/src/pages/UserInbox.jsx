@@ -98,7 +98,7 @@ const UserInbox = () => {
   }, [user, messages]);
 
   const onlineCheck = (chat) => {
-    const chatMembers = chat.members.find((member) => member !== user?.id);
+    const chatMembers = chat.members.find((member) => member !== user?.id.toString());
     const online = onlineUsers.find((user) => user.userId === chatMembers);
     return online ? true : false;
   };
@@ -163,7 +163,7 @@ const UserInbox = () => {
   const imageSendingHandler = async (imageData) => {
     if (!connectionRef.current) return;
 
-    const receiverId = currentChat.members.find((member) => member !== user.id);
+    const receiverId = currentChat.members.find((member) => member !== user.id.toString());
 
     // Send image via SignalR
     await connectionRef.current.invoke("SendMessage", {
@@ -284,7 +284,7 @@ const MessageList = ({
 
   useEffect(() => {
     setActiveStatus(online);
-    const userId = data.members.find((user) => user !== me);
+    const userId = data.members.find((user) => user !== me.toString());
     const getUser = async () => {
       try {
         const res = await axios.get(`${shopInfoEnpoint}/${userId}`);
@@ -311,7 +311,7 @@ const MessageList = ({
     >
       <div className="relative">
         <img
-          src={`${user?.avatar?.url}`}
+          src={`${user?.avatarUrl}`}
           alt=""
           className="w-[50px] h-[50px] rounded-full"
         />
@@ -324,7 +324,7 @@ const MessageList = ({
       <div className="pl-3">
         <h1 className="text-[18px]">{user?.name}</h1>
         <p className="text-[16px] text-[#000c]">
-          {!loading && data?.lastMessageId !== userData?.id
+          {!loading && data?.lastMessageId !== userData?.id.toString()
             ? "You:"
             : userData?.name?.split(" ")[0] + ": "}{" "}
           {data?.lastMessage}
@@ -352,7 +352,7 @@ const SellerInbox = ({
       <div className="w-full flex p-3 items-center justify-between bg-slate-200">
         <div className="flex">
           <img
-            src={`${userData?.avatar?.url}`}
+            src={`${userData?.avatarUrl}`}
             alt=""
             className="w-[60px] h-[60px] rounded-full"
           />
@@ -374,13 +374,13 @@ const SellerInbox = ({
           messages.map((item, index) => (
             <div
               className={`flex w-full my-2 ${
-                item.sender === sellerId ? "justify-end" : "justify-start"
+                item.sender === sellerId.toString() ? "justify-end" : "justify-start"
               }`}
               ref={scrollRef}
             >
-              {item.sender !== sellerId && (
+              {item.sender !== sellerId.toString() && (
                 <img
-                  src={`${userData?.avatar?.url}`}
+                  src={`${userData?.avatarUrl}`}
                   className="w-[40px] h-[40px] rounded-full mr-3"
                   alt=""
                 />
@@ -395,7 +395,7 @@ const SellerInbox = ({
                 <div>
                   <div
                     className={`w-max p-2 rounded ${
-                      item.sender === sellerId ? "bg-[#000]" : "bg-[#38c776]"
+                      item.sender === sellerId.toString() ? "bg-[#000]" : "bg-[#38c776]"
                     } text-[#fff] h-min`}
                   >
                     <p>{item.text}</p>
