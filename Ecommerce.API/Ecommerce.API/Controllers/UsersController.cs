@@ -665,17 +665,22 @@ namespace Ecommerce.API.Controllers
             try
             {
                 // Equivalent to User.findById(req.params.id)
-                var user = await _context.Users.FindAsync(id);
-
+                //var user = await _context.Users.FindAsync(id);
+                var user = await _context.Users
+                .Include(u => u.Addresses)
+                .Include(u => u.Avatar)
+                .FirstOrDefaultAsync(u => u.Id == id);
                 if (user == null)
                 {
                     throw new ErrorHandler("User not found", 404);
                 }
 
+                // ✅ USE EXISTING MAPPER
+                var response = MapUserToDto(user);
                 return StatusCode(StatusCodes.Status201Created, new
                 {
                     success = true,
-                    user
+                    user= response
                 });
             }
             catch (Exception ex)
